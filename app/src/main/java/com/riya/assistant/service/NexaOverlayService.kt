@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.foundation.layout.size
@@ -204,11 +205,12 @@ class NexaOverlayService : Service() {
                                     .wrapContentSize()
                                     .padding(6.dp)
                                     .pointerInput(Unit) {
-                                        detectDragGestures { change, dragAmount ->
+                                        detectDragGestures { change, dragAmount: Offset ->
                                             change.consume()
+                                            val (dx, dy) = dragAmount
                                             val p = layoutParams ?: return@detectDragGestures
-                                            p.x = (p.x - dragAmount.x.roundToInt()).coerceAtLeast(8)
-                                            p.y = (p.y - dragAmount.y.roundToInt()).coerceAtLeast(24)
+                                            p.x = (p.x - dx.roundToInt()).coerceAtLeast(8)
+                                            p.y = (p.y - dy.roundToInt()).coerceAtLeast(24)
                                             runCatching { wm.updateViewLayout(this@apply, p) }
                                         }
                                     },
