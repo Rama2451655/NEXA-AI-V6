@@ -208,7 +208,8 @@ class NexaOverlayService : Service() {
                                         detectDragGestures { change, dragAmount: Offset ->
                                             change.consume()
                                             val (dx, dy) = dragAmount
-                                            val p = layoutParams ?: return@detectDragGestures
+                                            val p: WindowManager.LayoutParams =
+                                                this@NexaOverlayService.layoutParams ?: return@detectDragGestures
                                             p.x = (p.x - dx.roundToInt()).coerceAtLeast(8)
                                             p.y = (p.y - dy.roundToInt()).coerceAtLeast(24)
                                             runCatching { wm.updateViewLayout(this@apply, p) }
